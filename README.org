@@ -35,7 +35,12 @@ well, but we have not tried it.
    switched on from the start.
 4. Install Old Reddit Mobile Enhancer if wanted, and turn off its automatic updates:
    =about:addons= → the add-on → “Allow automatic updates” → “Off”. See [[*What we checked in the add-ons][What we checked in the add-ons]].
-5. Install Reddit Enhancement Suite last, so that it is clear which add-on changes what.
+5. Install Reddit Enhancement Suite last, so that it is clear which add-on changes what. Endless
+   scrolling (“Never Ending Reddit”) is on from the start. Leave its “Night Mode” off; the colours come
+   from our style. Its settings open through the gear in the “Page 2” bar. Switch off:
+   - “Users” → “User Tagger” → “Show Tagging Icon”: the icon after every author’s name;
+   - “Appearance” → “betteReddit” → “Show Last Edited Timestamp”: the text “(last edited …)”;
+   - “My Account” → “Unread Messages” → “Show Floating Envelope”: a second inbox icon over the list.
 
 * What our style does
 
@@ -137,7 +142,10 @@ On 2026-12-30, for the versions in the table above. All four files matched the c
 - [ ] Try the setup on the phone, with and without Old Reddit Mobile Enhancer.
 - [ ] Hide everything below “view more: next ›”: the legal notes, an empty frame and the “π”.
       Requested on 2026-12-30.
-- [ ] Decide whether Reddit Enhancement Suite is worth keeping.
+- [ ] Requested for the style on 2026-12-30: the comment count at the left, no “(self.…)” on text posts,
+      a thin “Page 2” line, a lighter row under the mouse.
+- [ ] Decide whether Reddit Enhancement Suite is worth keeping. Its endless scrolling works with our style
+      on the PC (seen on 2026-12-30).
 - [ ] See what changes on 2027-01-12 and in March 2027.
 
 * Decisions
@@ -147,6 +155,9 @@ On 2026-12-30, for the versions in the table above. All four files matched the c
 - *2026-12-30* — The sidebar becomes one line that scrolls away with the page. Rules, related subreddits
   and moderators are hidden.
 - *2026-12-30* — Two lines for each post, about 39 px high.
+- *2026-12-30* — The comment count stands at the left, between the votes and the picture. At the far right
+  it was too far from the title in a wide window.
+- *2026-12-30* — Text posts do not show “(self.…)”; the names of linked sites stay.
 - *2026-12-30* — The style’s code stays in shiroikuma-kako-stylus; this repository links to it.
 
 * Licence
