@@ -8,7 +8,8 @@ here and nothing to build. This repository holds the setup, the reasons for it a
 
 * Status
 
-Begun on 2026-12-30. In use on the PC. *Not yet tried on the phone.*
+Begun on 2026-12-30. In use on the PC. On the unfolded phone it runs; the layout
+for touch screens came with 白い熊 Stylus 2.4.10.137 and has not been looked at there yet.
 
 * The setup
 
@@ -21,11 +22,11 @@ well, but we have not tried it.
 
 | Add-on                      | Version looked at | What it is for                                    | Needed           |
 |-----------------------------+-------------------+---------------------------------------------------+------------------|
-| [[https://github.com/ShiroiKuma0/shiroikuma-kako-stylus][白い熊 Stylus]]               | from 2.4.10.129   | The look and layout: our style for old Reddit     | yes              |
+| [[https://github.com/ShiroiKuma0/shiroikuma-kako-stylus][白い熊 Stylus]]               | from 2.4.10.137   | The look and layout: our style for old Reddit     | yes              |
 | [[https://addons.mozilla.org/addon/ublock-origin/][uBlock Origin]]               | 1.78.2            | Blocks advertisements and promoted posts          | yes              |
 | [[https://addons.mozilla.org/addon/old-reddit-redirect/][Old Reddit Redirect]]         | 4.0.0             | Opens Reddit links in the old version             | yes              |
 | [[https://addons.mozilla.org/addon/reddit-enhancement-suite/][Reddit Enhancement Suite]]    | 5.26.3            | Endless scrolling, pictures inside the list       | optional         |
-| [[https://addons.mozilla.org/addon/old-reddit-mobile-enhancer/][Old Reddit Mobile Enhancer]]  | 1.2.0             | Rebuilds the page for windows narrower than 1024 px | phone, to be tried |
+| [[https://addons.mozilla.org/addon/old-reddit-mobile-enhancer/][Old Reddit Mobile Enhancer]]  | 1.2.0             | Rebuilds the page for windows narrower than 1024 px | phone, optional   |
 
 ** Order and settings
 
@@ -35,6 +36,8 @@ well, but we have not tried it.
    switched on from the start.
 4. Install Old Reddit Mobile Enhancer if wanted, and turn off its automatic updates:
    =about:addons= → the add-on → “Allow automatic updates” → “Off”. See [[*What we checked in the add-ons][What we checked in the add-ons]].
+   On a large or unfolded phone, set “Use the mobile layout below this screen width” from 1024 to 480
+   in its settings. Otherwise its own layout replaces ours there.
 5. Install Reddit Enhancement Suite last, so that it is clear which add-on changes what. Endless
    scrolling (“Never Ending Reddit”) is on from the start. Leave its “Night Mode” off; the colours come
    from our style. Its settings open through the gear in the “Page 2” bar. Switch off:
@@ -139,11 +142,9 @@ On 2026-12-30, for the versions in the table above. All four files matched the c
 
 * Open points
 
-- [ ] Try the setup on the phone, with and without Old Reddit Mobile Enhancer.
-- [ ] Hide everything below “view more: next ›”: the legal notes, an empty frame and the “π”.
-      Requested on 2026-12-30.
-- [ ] Requested for the style on 2026-12-30: the comment count at the left, no “(self.…)” on text posts,
-      a thin “Page 2” line, a lighter row under the mouse.
+- [ ] Look at the lists on the unfolded phone with 白い熊 Stylus 2.4.10.137, which brought the layout for touch
+      screens, and at an opened thread there.
+- [ ] The folded phone: set aside for now.
 - [ ] Decide whether Reddit Enhancement Suite is worth keeping. Its endless scrolling works with our style
       on the PC (seen on 2026-12-30).
 - [ ] See what changes on 2027-01-12 and in March 2027.
@@ -158,6 +159,8 @@ On 2026-12-30, for the versions in the table above. All four files matched the c
 - *2026-12-30* — The comment count stands at the left, between the votes and the picture. At the far right
   it was too far from the title in a wide window.
 - *2026-12-30* — Text posts do not show “(self.…)”; the names of linked sites stay.
+- *2026-12-30* — On touch screens the list has no action buttons; they are in the opened thread. They made
+  the details line wrap.
 - *2026-12-30* — The style’s code stays in shiroikuma-kako-stylus; this repository links to it.
 
 * Licence
