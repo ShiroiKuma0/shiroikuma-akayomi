@@ -1,0 +1,154 @@
+#+title: 白い熊 赤読 — Akayomi
+#+language: en
+#+options: toc:t num:nil
+
+Akayomi (赤読, “red reading”) is how 白い熊 reads Reddit: old Reddit in an ordinary browser, with an
+ordinary login, made compact, black and yellow by a few add-ons and one style. There is no app
+here and nothing to build. This repository holds the setup, the reasons for it and what we learned.
+
+* Status
+
+Begun on 2026-12-30. In use on the PC. *Not yet tried on the phone.*
+
+* The setup
+
+** Browser
+
+[[https://github.com/ShiroiKuma0/shiroikuma-kako][白い熊 火狐]], our Firefox fork, on GNU/Linux and Android. An ordinary current Firefox should do as
+well, but we have not tried it.
+
+** Add-ons
+
+| Add-on                      | Version looked at | What it is for                                    | Needed           |
+|-----------------------------+-------------------+---------------------------------------------------+------------------|
+| [[https://github.com/ShiroiKuma0/shiroikuma-kako-stylus][白い熊 Stylus]]               | from 2.4.10.129   | The look and layout: our style for old Reddit     | yes              |
+| [[https://addons.mozilla.org/addon/ublock-origin/][uBlock Origin]]               | 1.78.2            | Blocks advertisements and promoted posts          | yes              |
+| [[https://addons.mozilla.org/addon/old-reddit-redirect/][Old Reddit Redirect]]         | 4.0.0             | Opens Reddit links in the old version             | yes              |
+| [[https://addons.mozilla.org/addon/reddit-enhancement-suite/][Reddit Enhancement Suite]]    | 5.26.3            | Endless scrolling, pictures inside the list       | optional         |
+| [[https://addons.mozilla.org/addon/old-reddit-mobile-enhancer/][Old Reddit Mobile Enhancer]]  | 1.2.0             | Rebuilds the page for windows narrower than 1024 px | phone, to be tried |
+
+** Order and settings
+
+1. Log in at =https://old.reddit.com= in the browser.
+2. Install uBlock Origin and Old Reddit Redirect. Neither needs any setting changed.
+3. Install 白い熊 Stylus. The style is called =site: old.reddit.com=, is part of its library and is
+   switched on from the start.
+4. Install Old Reddit Mobile Enhancer if wanted, and turn off its automatic updates:
+   =about:addons= → the add-on → “Allow automatic updates” → “Off”. See [[*What we checked in the add-ons][What we checked in the add-ons]].
+5. Install Reddit Enhancement Suite last, so that it is clear which add-on changes what.
+
+* What our style does
+
+The code is in one place only, =tools/make-default-styles.py= of [[https://github.com/ShiroiKuma0/shiroikuma-kako-stylus][shiroikuma-kako-stylus]], and its
+changelog has the details. It applies to =old.reddit.com= and to no other site.
+
+- *A click on a title opens the thread*, not the linked article. The thumbnail and the site name
+  still open the article. Inside a thread the title opens the article.
+- Titles are yellow, and dim gold once the thread has been read.
+- Dense list: about 39 px for a post, a thin line between posts, small thumbnails, and one line with
+  age, author and site. The number of comments stands large at the right.
+- “share”, “save”, “hide”, “report” and “crosspost” appear only under the mouse. On a touch screen
+  they are always shown.
+- The sidebar is one line above the posts: search, the two submit buttons, and join or leave.
+- Comments take two thirds of the window.
+- The logo and the grey placeholder pictures are gone.
+
+* Why this way
+
+We looked at the alternatives on 2026-12-30.
+
+| Way                                                 | Verdict                                                                 |
+|-----------------------------------------------------+-------------------------------------------------------------------------|
+| Old Reddit in the browser, add-ons and a style      | *Chosen.* Ordinary login, no API access, little upkeep                    |
+| Fork [[https://github.com/QuantumBadger/RedReader][RedReader]]                                     | Needs a Reddit client ID of one’s own, and Reddit issues no new ones      |
+| Recolour RedReader’s APK                            | A copy signed by anyone else gets no access to Reddit                    |
+| An app of our own around a WebView                  | Shows the same page as the browser, for more work                       |
+| An app that turns Reddit’s HTML into its own lists  | Automated collection is against Reddit’s terms; similar apps get blocked |
+
+RedReader itself works well for us; what we missed is a theme with colours of one’s own choosing.
+
+* What is known about Reddit’s access
+
+Collected on 2026-12-30, from press reports; we could not open Reddit’s own announcements.
+
+- Old Reddit has required a login since about August 2026.
+- *Reddit says it will limit old Reddit to accounts that have used it within the last six months.*
+  So open it regularly: a longer break may end the access for good. ([[https://9to5mac.com/2026/10/01/reddit-is-making-two-changes-some-long-time-users-wont-like/][9to5Mac]], [[https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/][PPC Land]])
+- We found no date for the end of old Reddit.
+- New requests for access to the public API ended on 2026-10-31. Unregistered apps lose access from
+  2027-01-12, and the remaining public API closes in March 2027. ([[https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/][PPC Land]], [[https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/][TechCrunch]])
+- We found nothing that includes the website itself in the closing of the API.
+- Apps with a written agreement, such as accessibility apps, are to be exempt. We found no
+  confirmation that names RedReader for the time after March 2027.
+
+* Know-how
+
+** A title that opens the thread, with CSS alone
+
+CSS cannot change where a link leads, but it can stretch one link over another. The comments link
+gets an empty =::after= that covers the whole post, and everything that must keep its own target is
+lifted above it:
+
+#+begin_src css
+.listing-page:not(.comments-page) .thing.link:not(.promoted) > .entry {
+  position: relative;
+}
+.listing-page:not(.comments-page) .thing.link:not(.promoted) > .entry .flat-list a.comments::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+}
+.listing-page:not(.comments-page) .thing.link:not(.promoted) > .entry
+  :is(.domain, .tagline a, .flat-list li:not(.first), .expando-button, .expando) {
+  position: relative; z-index: 2;
+}
+#+end_src
+
+- The comments link and its list item must not be positioned themselves, or the stretched area
+  shrinks to them. To move the number of comments to the right, use flex, not =position: absolute=.
+- This is the bare idea, tested on an imitation page. The style itself uses a developed form of it.
+- None of the add-ons we found offers this. Reddit Enhancement Suite only adds a separate “[l+c]” link
+  that opens both.
+
+** The width decides which layout appears
+
+Old Reddit Mobile Enhancer does nothing in windows of 1024 px or more. Below that it sets the class
+=orm-m= on =<html>= and builds its own page, with a bar at the bottom and a “⋯” menu on each post. Our layout
+rules stand aside there, through =html:not(.orm-m)=; our colours stay. The limit can be set from
+480 to 2000 px in its settings.
+
+** What stays on new Reddit
+
+Old Reddit Redirect leaves some pages on the new site, among them settings, notifications, mail and polls. It
+sends galleries to the comments page of old Reddit.
+
+* What we checked in the add-ons
+
+On 2026-12-30, for the versions in the table above. All four files matched the checksums that Mozilla publishes.
+
+- *Old Reddit Mobile Enhancer:* all scripts read. It runs only on =old.reddit.com=, loads no outside code
+  and contacts nobody but Reddit. Its one request fetches the list of your own subreddits, when its
+  “Subreddits” menu is opened and the page has no such list. It had two users at the time, hence the advice
+  to turn off automatic updates and to read each new version first.
+- *Old Reddit Redirect:* script and rules read. It redirects Reddit addresses and does nothing else of
+  note.
+- *Reddit Enhancement Suite* and *uBlock Origin:* origin and permissions checked, code not read.
+
+* Open points
+
+- [ ] Try the setup on the phone, with and without Old Reddit Mobile Enhancer.
+- [ ] Hide everything below “view more: next ›”: the legal notes, an empty frame and the “π”.
+      Requested on 2026-12-30.
+- [ ] Decide whether Reddit Enhancement Suite is worth keeping.
+- [ ] See what changes on 2027-01-12 and in March 2027.
+
+* Decisions
+
+- *2026-12-30* — No fork of RedReader and no app of our own; old Reddit in the browser instead.
+- *2026-12-30* — A title in a list opens the thread.
+- *2026-12-30* — The sidebar becomes one line that scrolls away with the page. Rules, related subreddits
+  and moderators are hidden.
+- *2026-12-30* — Two lines for each post, about 39 px high.
+- *2026-12-30* — The style’s code stays in shiroikuma-kako-stylus; this repository links to it.
+
+* Licence
+
+GPL-3.0, see [[file:LICENSE][LICENSE]]. This project is not connected with Reddit or with the authors of the add-ons.
